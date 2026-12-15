@@ -1,0 +1,11 @@
+{
+  "roles": ["support", "developer"],
+  "holidays": ["2026-12-14"],
+  "tasks": [
+    {"id": "inventory", "title": "Assign a device and log custody", "owner": "IT assets", "due_business_days": 0},
+    {"id": "mfa", "title": "Enroll MFA with the employee", "owner": "Service desk", "due_business_days": 0},
+    {"id": "desk-tools", "title": "Confirm approval for ticket queue", "owner": "Desk lead", "roles": ["support"], "due_business_days": 1, "requires": ["mfa"]},
+    {"id": "dev-tools", "title": "Confirm approval for development workspace", "owner": "Engineering lead", "roles": ["developer"], "due_business_days": 1, "requires": ["mfa"]},
+    {"id": "handoff", "title": "Review readiness and handover checklist", "owner": "Service desk", "due_business_days": 2, "requires": ["inventory", "mfa"]}
+  ]
+}
